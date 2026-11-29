@@ -42,11 +42,17 @@ then `codex mcp login rivus`.
 { "mcpServers": { "rivus": { "command": "npx", "args": ["-y", "mcp-remote", "https://mcp.rivus.global/mcp/"] } } }
 ```
 
+## Troubleshooting
+
+- `claude mcp list` shows `rivus ... Needs authentication`: run `/mcp` in Claude Code, pick `rivus` and sign in. Then confirm with `auth_me`.
+- The tools do not appear right after adding the server: restart the session. A server added mid-session is not always picked up.
+- `Skipped ... has a "url" but no "type"` in a project `.mcp.json`: add `"type": "http"` to that entry.
+
 ## First calls
 
 `auth_me` to confirm identity, then `get_agent_startup_guide` and `get_guide(topic="index")`.
 
-Broker credentials and live order placement stay outside the MCP server.
+The Claude Code plugin also ships a `rivus` skill with these first calls and the safety rules, so agents do not need them pasted in. Broker credentials and live order placement stay outside the MCP server.
 
 ## License
 

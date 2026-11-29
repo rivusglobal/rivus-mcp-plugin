@@ -1,7 +1,7 @@
 {
   "name": "rivus",
   "displayName": "Rivus",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Connect Cursor to the hosted Rivus MCP server: alpha research, ML research, strategy backtests, and paper trading.",
   "homepage": "https://rivus.global",
   "repository": "https://github.com/rivusglobal/rivus-mcp-plugin",

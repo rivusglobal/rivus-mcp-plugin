@@ -2,9 +2,29 @@
 
 # Rivus MCP plugin
 
-Connects AI coding agents to the hosted [Rivus](https://rivus.global) MCP server (`https://mcp.rivus.global/mcp/`): alpha research, ML research, strategy backtests and paper trading. Works with Claude Code, Codex, Cursor, Gemini CLI, VS Code, Windsurf and Claude Desktop. No API keys are stored here; each client signs in to Rivus through OAuth.
+Real-data quant research from your coding agent. This plugin connects Claude Code, Codex, Cursor and Gemini CLI to the hosted [Rivus](https://rivus.global) MCP server (`https://mcp.rivus.global/mcp/`), so the agent can run alpha research, ML research and strategy backtests, and paper-trade the results.
+
+- **Real data only**: research paths fail loudly when market data is missing instead of substituting synthetic data.
+- **Costs modelled**: backtests take an explicit fee model plus slippage and funding.
+- **Declared IS/OOS windows**: a campaign's windows are frozen at launch, and a result with no OOS window is labelled `full_sample_unvalidated`.
+- **Paper first**: broker credentials and live order placement stay outside the MCP server.
+
+**Not an MCP user?** Start straight in Rivus web chat at <https://app.rivus.global>, no install needed.
+
+No API keys are stored here; each client signs in to Rivus through OAuth.
 
 ## Install
+
+Shortest path per client; all of them end with an OAuth login in your browser.
+
+| Client | Install | Log in |
+|---|---|---|
+| Claude Code | `/plugin marketplace add rivusglobal/rivus-mcp-plugin` then `/plugin install rivus@rivus` | `/mcp` → `rivus` |
+| Codex | add the config below | `codex mcp login rivus` |
+| Cursor | add the config below | approve the prompt in Cursor |
+| Gemini CLI | `gemini extensions install https://github.com/rivusglobal/rivus-mcp-plugin` | follow the prompt |
+
+More options and other clients are below.
 
 **Claude Code**
 ```
@@ -42,11 +62,15 @@ then `codex mcp login rivus`.
 { "mcpServers": { "rivus": { "command": "npx", "args": ["-y", "mcp-remote", "https://mcp.rivus.global/mcp/"] } } }
 ```
 
-## First calls
+## After login: first calls
 
-`auth_me` to confirm identity, then `get_agent_startup_guide` and `get_guide(topic="index")`.
+Ask your agent to run these in order:
 
-Broker credentials and live order placement stay outside the MCP server.
+1. `auth_me` confirms who you are signed in as.
+2. `get_agent_startup_guide` tells the agent how to work with Rivus.
+3. `get_guide(topic="index")` lists the guides (campaigns, backtests, windows, costs).
+
+Then describe the research you want, for example "backtest a momentum idea on my data window with declared IS/OOS dates", and let the agent pick the tools.
 
 ## License
 

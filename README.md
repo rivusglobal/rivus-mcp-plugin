@@ -78,6 +78,14 @@ Ask your agent to run these in order:
 
 Then describe the research you want, for example "backtest a momentum idea on my data window with declared IS/OOS dates", and let the agent pick the tools.
 
+The Claude Code plugin also ships a `rivus` skill with these first calls and safety rules, so agents do not need them pasted in.
+
+## Troubleshooting
+
+- `claude mcp list` shows `rivus ... Needs authentication`: run `/mcp` in Claude Code, pick `rivus` and sign in. Then confirm with `auth_me`.
+- Tools do not appear right after adding the server: restart the session. A server added mid-session is not always picked up.
+- `Skipped ... has a "url" but no "type"` in a project `.mcp.json`: add `"type": "http"` to that entry.
+
 ## License
 
 MIT

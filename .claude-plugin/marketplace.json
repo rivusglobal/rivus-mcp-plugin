@@ -1,5 +1,6 @@
 {
   "name": "rivus",
+  "description": "Hosted Rivus MCP server for real-data quant research, ML research, strategy backtests, and paper trading.",
   "owner": { "name": "Rivus" },
   "plugins": [
     { "name": "rivus", "source": "./", "description": "Hosted Rivus MCP server for Claude Code." }

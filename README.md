@@ -2,7 +2,7 @@
 
 # Rivus MCP plugin
 
-Real-data quant research from your coding agent. This plugin connects Claude Code, Codex, Cursor and Gemini CLI to the hosted [Rivus](https://rivus.global) MCP server (`https://mcp.rivus.global/mcp/`), so the agent can run alpha research, ML research and strategy backtests, and paper-trade the results.
+Real-data quant research from your coding agent. This plugin connects Claude Code, Codex, Cursor and Gemini CLI to the hosted [Rivus](https://rivus.global) MCP server (`https://mcp.rivus.global/mcp`), so the agent can run alpha research, ML research and strategy backtests, and paper-trade the results.
 
 - **Real data only**: research paths fail loudly when market data is missing instead of substituting synthetic data.
 - **Costs modelled**: backtests take an explicit fee model plus slippage and funding.
@@ -20,7 +20,7 @@ Shortest path per client; all of them end with an OAuth login in your browser.
 | Client | Install | Log in |
 |---|---|---|
 | Claude Code | `/plugin marketplace add rivusglobal/rivus-mcp-plugin` then `/plugin install rivus@rivus` | `/mcp` → `rivus` |
-| Codex | add the config below | `codex mcp login rivus` |
+| Codex | `codex mcp add rivus --url https://mcp.rivus.global/mcp` | `codex mcp login rivus` |
 | Cursor | add the config below | sign in when Cursor prompts |
 | Gemini CLI | `gemini extensions install https://github.com/rivusglobal/rivus-mcp-plugin` | sign in when prompted |
 
@@ -31,35 +31,41 @@ More options and other clients are below.
 /plugin marketplace add rivusglobal/rivus-mcp-plugin
 /plugin install rivus@rivus
 ```
-Then `/mcp` → `rivus` to log in. Without the plugin: `claude mcp add --transport http rivus https://mcp.rivus.global/mcp/`
+Then `/mcp` → `rivus` to log in. Without the plugin: `claude mcp add --transport http rivus https://mcp.rivus.global/mcp`
 
-**Codex**: install this repo as a plugin, or add to `~/.codex/config.toml`:
+**Codex**: `codex mcp add rivus --url https://mcp.rivus.global/mcp`, install this repo as a plugin, or add to `~/.codex/config.toml`:
 ```toml
 [mcp_servers.rivus]
-url = "https://mcp.rivus.global/mcp/"
+url = "https://mcp.rivus.global/mcp"
 ```
 then `codex mcp login rivus`.
 
 **Cursor**: install as a plugin, or add to `.cursor/mcp.json`:
 ```json
-{ "mcpServers": { "rivus": { "url": "https://mcp.rivus.global/mcp/" } } }
+{ "mcpServers": { "rivus": { "url": "https://mcp.rivus.global/mcp" } } }
 ```
 
 **Gemini CLI**: `gemini extensions install https://github.com/rivusglobal/rivus-mcp-plugin`
 
 **VS Code** (`.vscode/mcp.json`):
 ```json
-{ "servers": { "rivus": { "type": "http", "url": "https://mcp.rivus.global/mcp/" } } }
+{ "servers": { "rivus": { "type": "http", "url": "https://mcp.rivus.global/mcp" } } }
 ```
 
-**Windsurf** (`~/.codeium/windsurf/mcp_config.json`):
+**Windsurf**: open Cascade MCP menu → Open MCP config file (`~/.config/devin/mcp_config.json`, or `~/.codeium/windsurf/mcp_config.json` on older builds):
 ```json
-{ "mcpServers": { "rivus": { "serverUrl": "https://mcp.rivus.global/mcp/" } } }
+{ "mcpServers": { "rivus": { "serverUrl": "https://mcp.rivus.global/mcp" } } }
 ```
 
-**Claude Desktop and other stdio-only clients**:
+**OpenCode** (`opencode.json`):
 ```json
-{ "mcpServers": { "rivus": { "command": "npx", "args": ["-y", "mcp-remote", "https://mcp.rivus.global/mcp/"] } } }
+{ "mcp": { "rivus": { "type": "remote", "url": "https://mcp.rivus.global/mcp" } } }
+```
+then `opencode mcp auth rivus`.
+
+**Claude Desktop and stdio-only clients**: in Claude Desktop, add `https://mcp.rivus.global/mcp` directly under Settings → Connectors (remote OAuth). For stdio-only clients:
+```json
+{ "mcpServers": { "rivus": { "command": "npx", "args": ["-y", "mcp-remote", "https://mcp.rivus.global/mcp"] } } }
 ```
 
 ## After login: first calls

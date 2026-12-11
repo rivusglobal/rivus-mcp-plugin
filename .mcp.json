@@ -2,7 +2,7 @@
   "mcpServers": {
     "rivus": {
       "type": "http",
-      "url": "https://mcp.rivus.global/mcp/"
+      "url": "https://mcp.rivus.global/mcp"
     }
   }
 }

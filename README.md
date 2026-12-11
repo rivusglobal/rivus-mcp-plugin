@@ -9,7 +9,7 @@ Real-data quant research from your coding agent. This plugin connects Claude Cod
 - **Declared IS/OOS windows**: a campaign's windows are frozen at launch, and a result with no OOS window is labelled `full_sample_unvalidated`.
 - **Paper first**: broker credentials and live order placement stay outside the MCP server.
 
-**Not an MCP user?** Start straight in Rivus web chat at <https://app.rivus.global>, no install needed.
+**Not an MCP user?** Start straight in Rivus web chat at <https://app.rivus.global>, nothing to install.
 
 No API keys are stored here; each client signs in to Rivus through OAuth.
 
@@ -21,8 +21,8 @@ Shortest path per client; all of them end with an OAuth login in your browser.
 |---|---|---|
 | Claude Code | `/plugin marketplace add rivusglobal/rivus-mcp-plugin` then `/plugin install rivus@rivus` | `/mcp` → `rivus` |
 | Codex | add the config below | `codex mcp login rivus` |
-| Cursor | add the config below | approve the prompt in Cursor |
-| Gemini CLI | `gemini extensions install https://github.com/rivusglobal/rivus-mcp-plugin` | follow the prompt |
+| Cursor | add the config below | sign in when Cursor prompts |
+| Gemini CLI | `gemini extensions install https://github.com/rivusglobal/rivus-mcp-plugin` | sign in when prompted |
 
 More options and other clients are below.
 

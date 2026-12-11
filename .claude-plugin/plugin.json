@@ -5,5 +5,9 @@
   "homepage": "https://rivus.global",
   "repository": "https://github.com/rivusglobal/rivus-mcp-plugin",
   "license": "MIT",
-  "logo": "assets/logo.svg"
+  "author": {
+    "name": "Rivus",
+    "url": "https://rivus.global"
+  },
+  "privacyPolicyUrl": "https://rivus.global/privacy"
 }

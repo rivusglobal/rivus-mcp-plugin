@@ -2,27 +2,26 @@
 
 # Rivus MCP plugin
 
-Real-data quant research from your coding agent. This plugin connects Claude Code, Codex, Cursor and Gemini CLI to the hosted [Rivus](https://rivus.global) MCP server (`https://mcp.rivus.global/mcp`), so the agent can run alpha research, ML research and strategy backtests, and paper-trade the results.
+Real-data quantitative research and trading for US stocks, crypto, and Polymarket — chat-first in [Rivus Chat](https://app.rivus.global) (nothing to install) or from coding and chat agents via the hosted [Rivus](https://rivus.global) MCP server (`https://mcp.rivus.global/mcp`, OAuth 2.1).
 
-- **Real data only**: research paths fail loudly when market data is missing instead of substituting synthetic data.
-- **Costs modelled**: backtests take an explicit fee model plus slippage and funding.
-- **Declared IS/OOS windows**: a campaign's windows are frozen at launch, and a result with no OOS window is labelled `full_sample_unvalidated`.
-- **Paper first**: broker credentials and live order placement stay outside the MCP server.
+Connect Claude Code, Cursor, Codex, ChatGPT, Gemini CLI, and other MCP clients to **103 hosted MCP tools across 10 domains** for formulaic alpha research (**101/101 WorldQuant 101 formulas**, **110 academic factors**, **130 strategy templates**), cloud ML training, **87 data fields**, Polymarket prediction-market backtesting, and paper-to-live validation.
 
-**Not an MCP user?** Start straight in Rivus web chat at <https://app.rivus.global>, nothing to install.
-
-No API keys are stored here; each client signs in to Rivus through OAuth.
+- **Real market data only**: research paths fail loudly when market data is missing instead of substituting synthetic data.
+- **Bar T+1 execution & explicit friction**: market orders fill at Bar T+1 open (zero same-bar lookahead) using explicit slippage, funding, and venue fee schedules — including Polymarket's probability-scaled fee curve. See [Validation Methodology](https://rivus.global/methodology/).
+- **Declared IS/OOS windows & Deflated Sharpe**: campaign IS/OOS windows freeze at launch, unvalidated runs are labelled `full_sample_unvalidated`, and one-shot OOS admission with Bailey & López de Prado Deflated Sharpe is available via the audit preset.
+- **Daily paper-to-live parity**: completed UTC days of running paper or live engines are reconciled against deterministic simulated replay before capital scales.
 
 ## Install
 
 Shortest path per client; all of them end with an OAuth login in your browser.
 
-| Client | Install | Log in |
-|---|---|---|
-| Claude Code | `/plugin marketplace add rivusglobal/rivus-mcp-plugin` then `/plugin install rivus@rivus` | `/mcp` → `rivus` |
-| Codex | `codex mcp add rivus --url https://mcp.rivus.global/mcp` | `codex mcp login rivus` |
-| Cursor | add the config below | sign in when Cursor prompts |
-| Gemini CLI | `gemini extensions install https://github.com/rivusglobal/rivus-mcp-plugin` | sign in when prompted |
+| Client | Install | Log in | Guide |
+|---|---|---|---|
+| Claude Code | `/plugin marketplace add rivusglobal/rivus-mcp-plugin` then `/plugin install rivus@rivus` | `/mcp` → `rivus` | [Claude Code](https://rivus.global/integrations/claude-code/) |
+| Cursor | add the config below | sign in when Cursor prompts | [Cursor](https://rivus.global/integrations/cursor/) |
+| Codex | `codex mcp add rivus --url https://mcp.rivus.global/mcp` | `codex mcp login rivus` | [Codex](https://rivus.global/integrations/codex/) |
+| ChatGPT | Settings → Connectors → Create (`https://mcp.rivus.global/mcp`) | OAuth in browser (Plus/Pro+) | [ChatGPT](https://rivus.global/integrations/chatgpt/) |
+| Gemini CLI | `gemini extensions install https://github.com/rivusglobal/rivus-mcp-plugin` | sign in when prompted | — |
 
 More options and other clients are below.
 
@@ -44,6 +43,8 @@ then `codex mcp login rivus`.
 ```json
 { "mcpServers": { "rivus": { "url": "https://mcp.rivus.global/mcp" } } }
 ```
+
+**ChatGPT** ([full setup guide](https://rivus.global/integrations/chatgpt/)): enable **Developer Mode** under Settings → Apps → Advanced settings (ChatGPT Plus, Pro, or admin-enabled Business/Enterprise), then go to Settings → Connectors → Create and add `https://mcp.rivus.global/mcp` with OAuth login.
 
 **Gemini CLI**: `gemini extensions install https://github.com/rivusglobal/rivus-mcp-plugin`
 
@@ -68,6 +69,20 @@ then `opencode mcp auth rivus`.
 { "mcpServers": { "rivus": { "command": "npx", "args": ["-y", "mcp-remote", "https://mcp.rivus.global/mcp"] } } }
 ```
 
+## What you can run via Rivus MCP
+
+| Capability | Details |
+|---|---|
+| [Hosted MCP Tool Surface](https://rivus.global/mcp-tools/) | 103 public tools across 10 domains covering research campaigns, alpha mining, ML, backtesting, portfolio optimization, and paper/live engines |
+| [US Equities](https://rivus.global/markets/us-equities/) | 5,625 symbols, fundamentals, SEC filings, ORATS options IV, Bar T+1 open fills, and Robinhood & Alpaca connectivity |
+| [Crypto Perpetuals & Spot](https://rivus.global/markets/crypto/) | 284 OKX markets, 24/7 bars, historical 8-hour funding, open interest, and options IV |
+| [Polymarket Prediction Markets](https://rivus.global/markets/polymarket/) | 5-second bars, dynamic prediction universes, native binary-short sizing, and probability-scaled fees |
+| [Classical Alpha & Strategy Library](https://rivus.global/docs/classical-alphas/) | 101/101 WorldQuant 101 formulas, 110 academic factors, and 130 strategy templates |
+| [Data Field Catalog](https://rivus.global/docs/fields/) | 87 data fields: 9 built-in bar fields + 78 external fields |
+| [Validation Methodology](https://rivus.global/methodology/) | Bar T+1 open fills, one-shot OOS admission & Deflated Sharpe, explicit execution friction, and daily paper-to-live trade parity |
+| [Verified Research Teardowns](https://rivus.global/research/) | Historical strategy teardowns including ideas that failed OOS gates (*simulated historical analysis, not investment advice*) |
+| [Plans & Quotas](https://rivus.global/pricing/) | Basic $39/mo · Pro $99/mo · Max $199/mo · Enterprise Custom, plus $5+ compute top-ups and pre-launch USD cost estimates |
+
 ## After login: first calls
 
 Ask your agent to run these in order:
@@ -79,6 +94,12 @@ Ask your agent to run these in order:
 Then describe the research you want, for example "backtest a momentum idea on my data window with declared IS/OOS dates", and let the agent pick the tools.
 
 The Claude Code plugin also ships a `rivus` skill with these first calls and safety rules, so agents do not need them pasted in.
+
+## Security & live-trading controls
+
+- **OAuth 2.1 only**: no static API keys are stored in this plugin or your MCP config; each client authenticates through Rivus OAuth (`https://mcp.rivus.global/mcp`).
+- **Never send broker secrets in MCP calls**: never paste broker passwords, exchange API keys, or private credentials into chat or tool arguments. Broker connections are configured separately in Rivus Settings.
+- **Paper first, live behind interactive consent**: paper trading starts only when requested. Live trading is waitlist-gated and requires interactive legal consent inside the Rivus web app at [app.rivus.global](https://app.rivus.global) (agents cannot submit legal consent via MCP). See [Privacy Policy](https://rivus.global/privacy/) and [Terms of Service](https://rivus.global/terms/).
 
 ## Troubleshooting
 

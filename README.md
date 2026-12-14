@@ -2,7 +2,7 @@
 
 # Rivus MCP plugin
 
-Real-data quantitative research and trading for US stocks, crypto, and Polymarket — chat-first in [Rivus Chat](https://app.rivus.global) (nothing to install) or from coding and chat agents via the hosted [Rivus](https://rivus.global) MCP server (`https://mcp.rivus.global/mcp`, OAuth 2.1).
+Real-data quantitative research and trading for US stocks, crypto, and Polymarket — try plain-English hunches free in the [Live Backtest Playground](https://rivus.global/playground/) (permanent `$0` Free tier, 5 daily backtests/month across US equities/ETFs & spot BTC/ETH, no credit card) or use full web chat in [Rivus Chat](https://app.rivus.global), alongside the hosted [Rivus](https://rivus.global) MCP server (`https://mcp.rivus.global/mcp`, OAuth 2.1 — hosted MCP calls and Autoresearch start at Basic `$39/mo`).
 
 Connect Claude Code, Cursor, Codex, ChatGPT, Gemini CLI, and other MCP clients to **103 hosted MCP tools across 10 domains** for formulaic alpha research (**101/101 WorldQuant 101 formulas**, **110 academic factors**, **130 strategy templates**), cloud ML training, **87 data fields**, Polymarket prediction-market backtesting, and paper-to-live validation.
 
@@ -81,7 +81,9 @@ then `opencode mcp auth rivus`.
 | [Data Field Catalog](https://rivus.global/docs/fields/) | 87 data fields: 9 built-in bar fields + 78 external fields |
 | [Validation Methodology](https://rivus.global/methodology/) | Bar T+1 open fills, one-shot OOS admission & Deflated Sharpe, explicit execution friction, and daily paper-to-live trade parity |
 | [Verified Research Teardowns](https://rivus.global/research/) | Historical strategy teardowns including ideas that failed OOS gates (*simulated historical analysis, not investment advice*) |
-| [Plans & Quotas](https://rivus.global/pricing/) | Basic $39/mo · Pro $99/mo · Max $199/mo · Enterprise Custom, plus $5+ compute top-ups and pre-launch USD cost estimates |
+| [Plans & Quotas](https://rivus.global/pricing/) | Free $0/mo (Live Playground & web chat, 5 daily backtests/mo, no credit card) · Basic $39/mo (1,000 MCP calls/mo, Autoresearch) · Pro $99/mo · Max $199/mo · Enterprise Custom, plus $5+ compute top-ups and pre-launch USD cost estimates |
+
+Want a zero-login local daily CLI audit before connecting hosted MCP? Try [rivusglobal/strategy-audit](https://github.com/rivusglobal/strategy-audit).
 
 ## After login: first calls
 

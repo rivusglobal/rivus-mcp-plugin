@@ -1,14 +1,14 @@
 {
   "name": "rivus",
   "version": "0.2.0",
-  "description": "Connect Codex to the hosted Rivus MCP server: alpha research, ML research, strategy backtests, and paper trading.",
+  "description": "Convert your AI into research experts — connect Codex to hosted Rivus MCP for real-data alpha & ML research, strategy backtests, and paper trading.",
   "homepage": "https://rivus.global",
   "repository": "https://github.com/rivusglobal/rivus-mcp-plugin",
   "license": "MIT",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Rivus",
-    "shortDescription": "Quant research and trading via Rivus MCP",
+    "shortDescription": "Convert your AI into research experts via Rivus MCP",
     "composerIcon": "./assets/logo.svg",
     "logo": "./assets/logo.svg"
   }

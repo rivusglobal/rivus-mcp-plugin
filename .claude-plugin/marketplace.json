@@ -1,8 +1,8 @@
 {
   "name": "rivus",
-  "description": "Hosted Rivus MCP server for real-data quant research, ML research, strategy backtests, and paper trading.",
+  "description": "Convert your AI into research experts — hosted Rivus MCP for real-data quant & ML research, strategy backtests, and paper trading.",
   "owner": { "name": "Rivus" },
   "plugins": [
-    { "name": "rivus", "source": "./", "description": "Hosted Rivus MCP server for Claude Code." }
+    { "name": "rivus", "source": "./", "description": "Convert your AI into research experts via hosted Rivus MCP for Claude Code." }
   ]
 }

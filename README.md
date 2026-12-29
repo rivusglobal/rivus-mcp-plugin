@@ -2,9 +2,9 @@
 
 # Rivus MCP plugin
 
-**Turn Claude Code, Cursor, Codex, and ChatGPT into an institutional quant desk — 103 tools, real market data, zero same-bar lookahead.**
+**Convert your AI into research experts — give Claude Code, Cursor, Codex, and ChatGPT 103 hosted tools, real market data, and zero same-bar lookahead.**
 
-Connect Claude Code, Cursor, Codex, ChatGPT, Gemini CLI, and other MCP clients to the hosted [Rivus](https://rivus.global) MCP server (`https://mcp.rivus.global/mcp`, OAuth 2.1 — hosted MCP calls and Autoresearch start at Basic `$39/mo`) for real-data quantitative research and trading across US stocks, crypto, and Polymarket: **103 hosted MCP tools across 10 domains**, **101/101 WorldQuant 101 formulas**, **110 academic factors**, **130 strategy templates**, cloud ML training, **87 data fields**, Polymarket prediction-market backtesting, and paper-to-live validation. Try plain-English hunches free in the [Live Backtest Playground](https://rivus.global/playground/) (permanent `$0` Free tier, 5 daily backtests/mo across US equities/ETFs & spot BTC/ETH, no credit card) or use full web chat in [Rivus Chat](https://app.rivus.global).
+General-purpose AI models guess when they lack real data, strict execution rules, and out-of-sample gates. Connecting Claude Code, Cursor, Codex, ChatGPT, Gemini CLI, and other MCP clients to the hosted [Rivus](https://rivus.global) MCP server (`https://mcp.rivus.global/mcp`, OAuth 2.1 — hosted MCP calls and Autoresearch start at Basic `$39/mo`) equips your agent to run disciplined quantitative research across US stocks, crypto, and Polymarket: **103 hosted MCP tools across 10 domains**, **101/101 WorldQuant 101 formulas**, **110 academic factors**, **130 strategy templates**, cloud ML training, **87 data fields**, Polymarket prediction-market backtesting, and paper-to-live validation. Try plain-English hunches free in the [Live Backtest Playground](https://rivus.global/playground/) (permanent `$0` Free tier, 5 daily backtests/mo across US equities/ETFs & spot BTC/ETH, no credit card) or use full web chat in [Rivus Chat](https://app.rivus.global).
 
 <p align="center">
   <a href="https://app.rivus.global">
